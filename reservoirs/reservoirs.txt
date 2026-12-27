@@ -1,0 +1,643 @@
+
+print(`THIS IS RSERVOIRS.txt, a Maple package accompanying the article `):
+print(`Counting  Reservoirs in Permutations by `):
+print(`Aurora Hiveley, Carsten Schneider, and Doron Zeilberger `):
+print(`available from `):
+print(`https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/reservoirs.html`):
+print(`This package was written `):
+print(` by Aurora Hiveley and Doron Zeilberger, with crucial output from Carsten Schneider's Mathematica package SIGMA.`):
+print(`Last update: Dec. 14, 2026 `):
+
+read `CarstenList.txt`:
+
+Help := proc():
+
+if nargs=0 then 
+
+print(`Primary Functions: At(n,t), AtF(n,t), BjnSpc(j,n), Bt(n,i,t),  Paper(n,H,J,k), Rpi(pi)`):
+
+print(`Factorial Moments: b0n(n), b1n(n), b2n(n), bjn(j,n), BjnN(j,n), BjnNpc(j,n),BjnS(j,n,H), var(n)`):
+
+print(`Statistical Functions:  AsyResMoms, Moms(f,x,r), SMoms(f,x,r), ResMoms(n,H,J), LimStResMoms(J) `):
+
+print(`Checking Functions: CheckResMoms1(j,n1) `):
+
+###########################################################################
+
+elif nargs=1 and args[1]=Paper then 
+print(`Paper(n,H,J,k1): inputs symbols n and H (H[n,k] is short for Sum(1/i^k,i=1..n)), and integers J and k1 outputs`):
+print(`a paper about the moments and their asympotic in n to order k1, and proves asymptotic normality up to the J-th moment. Try:`):
+print(`Paper(n,H,4,1);`):
+
+elif nargs=1 and args[1]=AsyResMoms then 
+print(`The asymptotics to order k, of the expectation, variance, and the 3rd through the J-th moments about the mean`):
+print(`of the number of reservoirs in permutations of lenght n. Try:`):
+print(`AsyResMoms(n,4,3);`):
+
+elif nargs=1 and args[1]=CheckResMoms1 then 
+print(`CheckResMoms1(j,n1): checks the output of ResMoms(n,J,j): at n=n1`):
+
+elif nargs=1 and args[1]=ResMoms then 
+print(`ResMoms(n,H,J): inputs symbols n and H and an integer J between 1 and 11, outputs the list of length J`):
+print(`whose first entry is the expected number of reservoirs, and whose j-th`):
+print(`entry is the moment-about-the-mean of the number of reservoirs in permutations of length n.`):
+print(`The expressions are in terms of n and H[k,n] that stands for Sum(1/i^k,i=1..n); Try:`):
+print(`ResMoms(n,H,5);`):
+
+
+elif nargs=1 and args[1]=LimStResMoms then 
+print(`LimStResMoms(J): inputs an integer J between 1 and 11, outputs the list of length J`):
+print(`whose first entry is the limit, as n goes to infinity, of the expectation over log(n), the second`):
+print(`is the limit of the variance over log(n) and for j>=2, and whose j-th`):
+print(`entry is the    limit, as n goes to infinity, of the scaled moment. Try:`):
+print(`LimStResMoms(11);`):
+
+elif nargs=1 and args[1]=At then 
+print(`At(n,t): weight enumerator for the total number of reservoirs across all permutations of length n`):
+print(`input: integer n corresponding to permutation length, variable t`):
+print(`output: weight enumerator as a polynomial in t for number of reservoirs in all permutations of length n`):
+print(`example: At(5,t);`):
+
+elif nargs=1 and args[1]=AtF then 
+print(`AtF(n,t): weight enumerator for the total number of reservoirs across all permutations of length n`):
+print(`computed according to conjectured holonomic recurrence`):
+print(`input: integer n corresponding to permutation length, variable t`):
+print(`output: weight enumerator as a polynomial in t for number of reservoirs in all permutations of length n`):
+print(`example: AtF(5,t);`):
+
+elif nargs=1 and args[1]=BjnN then 
+print(`BjnN(j,n):`):
+print(`BjnN(j,n): The j-th factorial moment done  for numeric n. Should be the same output as bjn(j,n). Try:`):
+print(`BjnN(3,10);`):
+
+elif nargs=1 and args[1]=BjnNpc then 
+print(`BjnNpc(j,n):`):
+print(`BjnNpc(j,n): The j-th factorial moment done for numeric n via the symbolic expression BjnSpc(j,n,H) only done for 1<=j<=11`):
+print(`BjnNpc(2,11);`):
+
+elif nargs=1 and args[1]=BjnS then 
+print(`BjnS(j,n):`):
+print(`BjnS(j,n): The j-th factorial moment done symbolically for symbolic n. WARNING: Maple is not smart enough for j>=2. Use BjnSpc(j,n,H). Try:`):
+print(`BjnS(2,n);`):
+
+elif nargs=1 and args[1]=BjnSpc then 
+print(`BjnSpc(j,n,H):`):
+print(`BjnSpc(j,n,H): The j-th factorial moment done symbolically for symbolic n. PRE-COMPUTED For 1<=j<=11, using`):
+print(`Carsten  Schneider's Mathematica package SIGMA.m . Try:`):
+print(`BjnSpc(2,n,H);`):
+
+elif nargs=1 and args[1]=Bt then 
+print(`Bt(n,i,t): weight enumerator for the total number of reservoirs across all permutations of length n`):
+print(`where element n is in position i`):
+print(`input: integer n, integer i, variable t`):
+print(`output: weight enumerator as a polynomial in t`):
+print(`example: Bt(5,2,t);`):
+
+elif nargs=1 and args[1]=Moms then 
+print(`Moms(f,x,r): moments 1 through r of generating function f using variable x`):
+print(`input: polynomial f, variable x, integer r (>= 3)`):
+print(`output: list of [m1, m2, ..., mr] where mi is the i-th moment of f`):
+print(`example: Moms(WE(4,Rpi,t),t,3);`):
+
+elif nargs=1 and args[1]=SMoms then 
+print(`SMoms(f,x,r): *standardized* moments 1 through r of generating function f using variable x`):
+print(`input: polynomial f, variable x, integer r (>= 3)`):
+print(`output: list of [m1, m2, ..., mr] where mi is the i-th standardized moment of f`):
+print(`example: SMoms(WE(4,Rpi,t),t,3);`):
+
+elif nargs=1 and args[1]=Rpi then 
+print(`Rpi(pi): number of reservoirs in the permutation pi`):
+print(`input: permutation pi`):
+print(`output: integer number of contiguous reservoirs in pi`):
+print(`example: Rpi([3,2,7,8,1,6,5,4]); Rpi([3,2,8,1,6,5,4,7]);`):
+
+elif nargs=1 and args[1]=SimuRes then 
+print(`SimuRes(n,K,R): simulated statistical distribution of weight enumerator for K permutations of length n`):
+print(`input: pos. integer n, large pos. integer K, and a positive integer R`):
+print(`output: the output of SMoms(f,x,R) where f is the weight-enumerator according to `):
+print(`the number of reservoirs with K randomly chosen permutations of length n.`):
+print(`example: SimuRes(30,1000,4);`):
+
+elif nargs=1 and args[1]=b0n then 
+print(`b0n(n): 0th factorial moment computed by closed form`):
+print(`input: positive integer n`):
+print(`output: 0th factorial moment for permutations of length n`):
+print(`example: b0n(4);`):
+
+elif nargs=1 and args[1]=b1n then 
+print(`b1n(n): 1st factorial moment computed by closed form`):
+print(`input: positive integer n`):
+print(`output: 1st factorial moment for permutations of length n`):
+print(`example: b1n(4);`):
+
+elif nargs=1 and args[1]=b0n then 
+print(`b2n(n): 2nd factorial moment computed by closed form`):
+print(`input: positive integer n`):
+print(`output: 2nd factorial moment for permutations of length n`):
+print(`example: b2n(4);`):
+
+elif nargs=1 and args[1]=bjn then 
+print(`bjn(j,n): jth factorial moment computed by extracting [x^j] B_n(z) by brute force`):
+print(`input: positive integer n`):
+print(`output: j-th factorial moment for permutations of length n`):
+print(`example: bjn(2,10);`):
+
+elif nargs=1 and args[1]=var then 
+print(`var(n): variance computed by E(X_2) + E(X) - E(X)^2 = 2*b2n + b1n - b1n^2`):
+print(`input: positive integer n`):
+print(`output: variance in number of reservoirs for permutations of length n`):
+print(`example: var(4);`):
+
+fi:
+
+end:
+
+#########################################################################
+
+
+WhatsNew := proc():
+print(`Last updated: 11/24/26`):
+print(`Factorial moments b0n, b1n, b2n, and bjn all fixed and added to Help`):
+print(`Variance is coded as macro var(n) using simplified expression from b1n and b2n`):
+end:
+
+
+#########################################################################
+
+with(combinat):
+
+
+At:=proc(n,t) local i:
+if n<=2 then
+    RETURN(n!):
+fi:
+
+add(Bt(n,i,t),i=1..n):
+end:
+
+
+Bt:=proc(n,i,t) local j:
+option remember:
+
+if n=1 or n=2 then
+    RETURN(1):
+fi:
+
+if i=1 then
+    expand(Bt(n-1,1,t)+t*add((j-2)!* binomial(n-2, j-2)*Bt(n-j+1,1,t) ,j=3..n)):
+
+elif i=n then
+    expand(t*add((n-j-1)!* binomial(n-2, n-j-1)*Bt(j,j,t),j=1..n-2)+Bt(n-1,n-1,t)):
+
+else
+    expand(t*(
+    add((abs(i-j)-1)!* binomial(n-2, abs(i-j)-1)*Bt(n-abs(i-j),min(i,j),t) ,j=1..i-2) +
+    add((abs(i-j)-1)!* binomial(n-2, abs(i-j)-1)*Bt(n-abs(i-j),min(i,j),t) ,j=i+2..n)   ) 
+    + Bt(n-1,i-1,t)+Bt(n-1,i,t) ):
+fi:
+end:
+
+
+AtF:=proc(n,t) option remember:
+if n<=2 then
+    n!:
+else
+    expand(n*AtF(n-1,t)+ (2*n*t-2*n-4*t+4)*AtF(n-2,t)):
+fi:
+end:
+
+
+
+Moms:=proc(f,x,r) local mu,L,f1,sig,i:
+
+# first moment
+f1:=f/subs(x=1,f):
+mu:=subs(x=1,diff(f1,x)):
+L:=[mu]:
+
+# second moment
+f1:=f1/x^mu:
+f1:=x*diff(f1,x):
+f1:=x*diff(f1,x):
+sig:=sqrt(subs(x=1,f1)):
+L:=[mu,sig]:
+
+for i from 3 to r do
+    f1:=x*diff(f1,x):
+    L:=[op(L), subs(x=1,f1)]:
+od:
+
+L:
+end:
+
+
+SMoms:=proc(f,x,r) local L,sig,i:
+L:=Moms(f,x,r):
+sig:=L[2]:
+[op(1..2,L),seq(L[i]/sig^i    , i=3..r)]:
+end:
+
+
+SimuRes := proc(n,K,R) local RandWE,i,t:
+RandWE := add(t^Rpi(randperm(n)), i=1..K):
+SMoms(RandWE,t,R):
+end:
+
+
+
+
+
+## NUMBER OF RESERVOIRS IN PI 
+# 
+# input permutation pi 
+# output the number of reservoirs in pi 
+
+Rpi:=proc(pi) local n,num,i,j,st,ter,k: 
+num := 0: 
+st, ter := idWalls(pi):
+
+# check if both endpoints have been initialized, i.e., water is trapped at all 
+if st=0 or ter=0 then 
+    RETURN(0):
+fi:
+
+
+# if water is trapped, count how many reservoirs!
+i := st:
+
+# identify each reservoir
+while i < ter do 
+    # next largest element to form the rightmost wall     
+    j := nextMax(pi[i],pi):
+    
+    if j = None then        # no max element found, so no new wall 
+        RETURN(num +1):     # ter forms the final right wall, add one more reservoir 
+    fi:
+
+    member(j,pi,'k'):
+
+    if k > i+1 then           # at least one cell for trapped water 
+        num++:
+    fi:
+
+    i := k:
+od:
+
+num:
+end:
+
+
+## HELPER -- FIND "WALLS" OF PERMUTATION
+# i.e., first and last maximal elements
+# 
+# input permutation pi 
+# output index of leftmost and rightmost walls, formatted st, ter 
+# where st = starting wall, ter = terminating wall 
+
+idWalls := proc(pi) local n,i,st,ter:
+n := nops(pi):
+
+# find the end walls (boundaries of water enclosure)
+st := 0: 
+ter := 0: 
+
+i := 1:
+while i <= n-1 and st = 0 do 
+    if pi[i] > pi[i+1] then 
+        st := i:
+    fi:
+
+    i++:
+od:
+
+i := 1:
+while i <= n-1 and ter = 0 do 
+    if pi[-i] > pi[-i-1] then 
+        ter := n-i+1:
+    fi:
+
+    i++:
+od:
+
+st,ter:
+end:
+
+
+## HELPER -- NEXT ELEMENT LARGER THAN M, OR NEXT LARGEST OF REMAINING ENTRIES 
+# 
+# input element m in permutation pi 
+# outputs the next number after m in pi which is larger than m, 
+# or, if m is maximum, the next largest element after m 
+
+nextMax := proc(m,pi) local i,j,n,tau:
+n := nops(pi):
+member(m,pi,'i'):
+
+tau := pi[i+1..-1] - [m$(nops(pi)-i)]:
+
+# m is not the maximal element 
+if m<>max(pi[i..-1]) then 
+    for j from 1 to nops(tau) do 
+        if tau[j] > 0 then 
+            RETURN(pi[i+j]):
+        fi:
+    od:
+
+    None:       # no next largest element found 
+
+else
+    RETURN(max(pi[i+1..-1])):
+fi:
+end:
+
+
+
+
+
+### FACTORIAL MOMENTS CODE
+
+# B_n(z) 
+Bn := proc(n,z) local t:
+t := 1 + z: 
+# t = 1 --> z = 0
+taylor(AtF(n,t)/n!, z=0):
+end:
+
+
+# B_n(z), computed quickly using recurrence reworked from An(t) recurrence 
+BnF := proc(n,z)
+option remember:
+
+if n <= 2 then 
+RETURN(1):
+fi:
+
+simplify(BnF(n-1,z) + z*BnF(n-2,z)*2*(n-2)/(n*(n-1))):
+end: 
+
+
+## HELPERS -- HARMONIC NUMBERS AND 2ND GENERALIZED HARMONICS 
+Hn := proc(n) local k: sum(1/k, k=1..n): end:
+Hn2 := proc(n) local k: sum(1/k^2, k=1..n): end:
+
+
+# hard coded coefficients b_{j,n} using closed forms from Maple/Mathematica
+# must be multiplied by j! to match the derivatives in AtF 
+b0n:=proc(n) 1: end:
+
+b1n := proc(n) eval( 4/n - 4 + 2*Hn(n-1) ): end:
+
+b2n := proc(n):
+if n=1 then 
+    RETURN(0):
+else
+
+2*eval( 2*Hn(n-1)^2 + 4*(2-n)/n*Hn(n-2) - 4*Hn(n-1) - 2*Hn2(n-1) + 2/(n*(n-1))*(5*n^2-13*n+10) ): 
+fi:
+end: 
+
+
+# brute force b_{j,n} extraction using the coefficients of B_n(z)
+bjn:=proc(j,n) local z: j!*coeff(BnF(n,z),z,j): end:
+
+
+
+var := proc(n) 
+#(8*(2-n)/n)*Hn(n-2) + 2*(5*n^2-13*n+8)/(n*(n-1))*Hn(n-1) - 4*n/(n-1)*Hn2(n-1) + 4*(n^2-3*n+4)/(n^2*(n-1)):
+b2n(n)+b1n(n)-b1n(n)^2:
+end:
+
+
+
+#BjnN(j,n):
+#BjnN(j,n): The j-th factorial moment done for numeric n. Try:
+#BjnN(2,11);
+BjnN:=proc(j,n) local i:
+option remember:
+if j=0 then
+ RETURN(1):
+ fi:
+2*j*add(i/(i+1)/(i+2)*BjnN(j-1,i),i=1..n-2):
+end:
+
+#BjnNpc(j,n):
+#BjnNpc(j,n): The j-th factorial moment done for numeric n via the symbolic expression BjnSpc(j,n,H) only done for 1<=j<=11
+#BjnNpc(2,11);
+BjnNpc:=proc(j,n) local lu,H,i,k,m:
+option remember:
+
+
+if not (type(j, integer) and type(n, integer) and n>=0 and j>=0 and j<=11) then
+RETURN(FAIL):
+fi:
+if j=0 then
+ RETURN(1):
+fi:
+
+
+lu:=BjnSpc(j,m,H):
+
+subs({m=n, seq(H[k,m]=add(1/i^k,i=1..n),k=1..j)},lu):
+
+end:
+
+
+#BjnS(j,n): The j-th factorial moment done for numeric n. Try:
+#BjnS(2,n);
+BjnS:=proc(j,n) local i,f:
+option remember:
+
+if j=0 then
+ RETURN(1):
+ fi:
+
+f:=BjnS(j-1,n):
+
+2*j*sum(i/(i+1)/(i+2)*subs(n=i,f),i=1..n-2):
+end:
+
+
+#ResMoms(n,H,J): inputs symbols n and H and an integer J between 1 and 11, outputs the list of length J
+#whose first entry is the expected number of reservoirs, and whose j-th
+#entry is the moment-about-the-mean of the number of reservoirs in permutations of length n.
+#The expressions are in terms of n and H[k,n] that stands for Sum(1/i^k,i=1..n); Try:
+#ResMoms(n,H,5);
+ResMoms:=proc(n,H,J) local j,L,lu,M,j1,K,k,mu,k1:
+
+if not (type(J, integer) and J>=1 and J<=11) then
+ RETURN(FAIL):
+fi:
+L:=[seq(BjnSpc(j,n,H),j=1..J)]:
+
+M:=[L[1]]:
+
+for j from 2 to J do
+lu:=expand(add(stirling2(j,j1)*L[j1],j1=1..j));
+M:=[op(M),lu]:
+od:
+M:
+
+mu:=M[1]:
+
+K:=[M[1]]:
+if J>=2 then
+K:=[op(K),expand(M[2]-M[1]^2)]:
+fi:
+
+for k from 3 to J do
+ lu:=M[k]+add(binomial(k,k1)*(-mu)^k1*M[k-k1],k1=1..k-1)+(-1)^k*mu^k:
+ K:=[op(K),expand(lu)]:
+od:
+K:
+end:
+
+
+#LimStResMoms(n,H,J): inputs symbols n and H and an integer J between 1 and 11, outputs the list of length J
+#whose first entry is the limit of the expectation over log(n), the second
+#is the limit of the variance over log(n) and for j>=2
+#whose j-th
+#entry is the    limit of the scaled moment. Try:
+#LimStResMoms(n,H,5);
+LimStResMoms:=proc(J) local n,H,L,k,i,lu,M,j:
+L:=ResMoms(n,H,J):
+L:=subs({seq(H[k,n]=sum(1/i^k,i=1..n),k=1..J)},L):
+
+lu:=limit(L[1]/log(n),n=infinity);
+
+M:=[lu]:
+
+if J>=2 then
+ lu:=limit(L[2]/log(n),n=infinity);
+ M:=[op(M),lu]:
+fi:
+
+for j from 3 to J do
+if j mod 2=1 then
+lu:=limit(L[j]^2/L[2]^j,n=infinity):
+lu:=sqrt(lu):
+else
+lu:=limit(L[j]/L[2]^(j/2),n=infinity):
+fi:
+M:=[op(M),lu]:
+od:
+M:
+end:
+
+
+
+#CheckResMoms1(j,n1): checks the output of ResMoms(n,J,j): at n=n1
+CheckResMoms1:=proc(j,n1) local n,t,lu,f,i, H,j1,mu:
+lu:=ResMoms(n,H,j)[j]:
+
+f:=AtF(n1,t)/n1!:
+mu:=subs(t=1,diff(f,t)):
+f:=f/t^mu:
+
+for j1 from 1 to j do
+f:=t*diff(f,t):
+od:
+
+evalb(subs(t=1,f)=subs({n=n1,seq(H[j1,n]=add(1/i^j1,i=1..n1) ,j1=1..j) },lu)):
+end:
+
+
+
+#The asymptotics to order k, of the expectation, variance, and the 3rd through the J-th moments about the mean
+#of the number of reservoirs in permutations of lenght n. Try:
+#AsyResMoms(n,4,3);
+AsyResMoms:=proc(n,J,k) local lu,i,H,j1:
+lu:=ResMoms(n,H,J):
+lu:=subs({seq(H[j1,n]=sum(1/i^j1,i=1..n) ,j1=1..J) },lu):
+expand([seq(asympt(lu[i],n,k),i=1..nops(lu))]):
+end:
+
+#Paper(n,H,J,k1): inputs symbols n and H (H[n,k] is short for Sum(1/i^k,i=1..n)), and integers J and k1, outputs
+#a paper about the moments and their asympotic to order k1, and proves asymptotic normality up to the J-th moment. Try:
+#Paper(n,H,4,1);
+Paper:=proc(n,H,J,k1) local M,A,i,k,j,t0,L:
+t0:=time():
+M:=ResMoms(n,H,J):
+A:=AsyResMoms(n,J,k1):
+
+
+print(`The first`, J, `moments of the number of reservoirs in permutations of length n`):
+print(``):
+print(`By Shalosh B, Ekhad `):
+print(``):
+print(`Let R[pi] be the random variable: Number of reservoirs of the permutation pi defined on the sample space of permutations of length n, where every permutation is equally likely to be picked`):
+print(``):
+print(`Define `):
+print(``):
+print(H[k,n]= Sum(1/i^k,i=1..n)):
+print(``):
+print(`Theorem 1: the expectation of the number of reservoirs is`):
+print(``):
+print(M[1]):
+print(``):
+print(`and in Maple format `):
+print(``):
+lprint(M[1]):
+print(``):
+print(`The asymptotic in n to order`, k1, ` is `):
+print(``):
+print(A[1]):
+print(``):
+print(`and in Maple format `):
+print(``):
+lprint(A[1]):
+print(``):
+
+print(``):
+print(`Theorem 2: the variance of the number of reservoirs is`):
+print(``):
+print(M[2]):
+print(``):
+print(`and in Maple format `):
+print(``):
+lprint(M[2]):
+print(``):
+print(`The asymptotics, in n, of the variance,  to order`, k1, ` is `):
+print(``):
+print(A[2]):
+print(``):
+print(`and in Maple format `):
+print(``):
+lprint(A[2]):
+print(``):
+
+for j from 3 to J do
+
+print(`Theorem No.`, j, `: the `, j, `-th moment (about the mean) is`):
+print(``):
+print(M[j]):
+print(``):
+print(`and in Maple format `):
+print(``):
+lprint(M[j]):
+print(``):
+print(`The asymptotics, in n,  to order`, k1, ` is `):
+print(``):
+print(A[j]):
+print(``):
+print(`and in Maple format `):
+print(``):
+lprint(A[j]):
+print(``):
+od:
+
+L:=LimStResMoms(J):
+print(`Based on the above , the scaled limits from the third to the`, J, `-th are `):
+print(``):
+print(op(3..J,L)):
+print(``):
+print(`suggesting that the number of reservoirs is ASYMPTOTICALLY NORMAL, and proving it up to the`, J, `-th moment.`):
+print(``):
+print(`-------------------------------------`):
+print(``):
+
+print(`This ends this paper that took`, time()-t0, `seconds to write.`):
+
+
+end:
+
+
